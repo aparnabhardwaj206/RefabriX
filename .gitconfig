@@ -1,0 +1,6 @@
+[user]
+    name = Aparna Bhardwaj
+    email = aparna.bhardwaj206@gmail.com
+[core]
+    editor = code --wait
+    autocrlf = true

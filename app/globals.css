@@ -1,0 +1,174 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --background: #faf9f8;
+  --foreground: #2a2a2a;
+  --card: #ffffff;
+  --card-foreground: #2a2a2a;
+  --popover: #ffffff;
+  --popover-foreground: #2a2a2a;
+  --primary: #b83556;
+  --primary-foreground: #ffffff;
+  --secondary: #dc97a5;
+  --secondary-foreground: #ffffff;
+  --muted: #faded2;
+  --muted-foreground: #845747;
+  --accent: #55768c;
+  --accent-foreground: #ffffff;
+  --destructive: #b83556;
+  --destructive-foreground: #ffffff;
+  --border: #faded2;
+  --input: #faf9f8;
+  --ring: #b83556;
+  --chart-1: #b83556;
+  --chart-2: #dc97a5;
+  --chart-3: #55768c;
+  --chart-4: #845747;
+  --chart-5: #faded2;
+  --radius: 0.625rem;
+  --sidebar: #faf9f8;
+  --sidebar-foreground: #2a2a2a;
+  --sidebar-primary: #b83556;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #faded2;
+  --sidebar-accent-foreground: #2a2a2a;
+  --sidebar-border: #faded2;
+  --sidebar-ring: #b83556;
+}
+
+.dark {
+  --background: #1a1a1a;
+  --foreground: #f0f0f0;
+  --card: #2a2a2a;
+  --card-foreground: #f0f0f0;
+  --popover: #2a2a2a;
+  --popover-foreground: #f0f0f0;
+  --primary: #dc97a5;
+  --primary-foreground: #1a1a1a;
+  --secondary: #b83556;
+  --secondary-foreground: #f0f0f0;
+  --muted: #4a4a4a;
+  --muted-foreground: #dc97a5;
+  --accent: #55768c;
+  --accent-foreground: #f0f0f0;
+  --destructive: #b83556;
+  --destructive-foreground: #f0f0f0;
+  --border: #4a4a4a;
+  --input: #3a3a3a;
+  --ring: #dc97a5;
+  --chart-1: #dc97a5;
+  --chart-2: #b83556;
+  --chart-3: #55768c;
+  --chart-4: #845747;
+  --chart-5: #faded2;
+  --sidebar: #2a2a2a;
+  --sidebar-foreground: #f0f0f0;
+  --sidebar-primary: #dc97a5;
+  --sidebar-primary-foreground: #1a1a1a;
+  --sidebar-accent: #55768c;
+  --sidebar-accent-foreground: #f0f0f0;
+  --sidebar-border: #4a4a4a;
+  --sidebar-ring: #dc97a5;
+}
+
+@theme inline {
+  /* optional: --font-sans, --font-serif, --font-mono if they are applied in the layout.tsx */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulseSoft {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.6s ease-in-out;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.5s ease-out;
+}
+
+.animate-pulse-soft {
+  animation: pulseSoft 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.gradient-primary {
+  background: linear-gradient(135deg, rgba(184, 53, 86, 0.1), rgba(220, 151, 165, 0.1));
+}
+
+.gradient-accent {
+  background: linear-gradient(135deg, rgba(85, 118, 140, 0.05), rgba(184, 53, 86, 0.05));
+}
